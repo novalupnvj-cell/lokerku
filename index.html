@@ -24,10 +24,7 @@
       --nav-height: 68px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -50,7 +47,6 @@
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
     }
 
-    /* Header Mobile App */
     .app-header {
       position: sticky;
       top: 0;
@@ -64,11 +60,7 @@
       justify-content: space-between;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .brand-icon {
       width: 34px;
@@ -84,18 +76,8 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-
-    .brand p {
-      margin: 1px 0 0;
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+    .brand p { margin: 1px 0 0; font-size: 11px; color: var(--muted); }
 
     .header-action {
       background: var(--surface);
@@ -108,20 +90,9 @@
       cursor: pointer;
     }
 
-    /* Area Konten */
-    .content {
-      flex: 1;
-      padding: 16px 14px calc(var(--nav-height) + 24px);
-    }
-
-    .tab-panel {
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
+    .content { flex: 1; padding: 16px 14px calc(var(--nav-height) + 24px); }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -145,7 +116,6 @@
       justify-content: space-between;
     }
 
-    /* Upload Dropzone */
     .upload-zone {
       display: flex;
       flex-direction: column;
@@ -161,15 +131,12 @@
       transition: border-color 0.2s, background 0.2s;
     }
 
-    .upload-zone:hover,
-    .upload-zone.has-file {
+    .upload-zone:hover, .upload-zone.has-file {
       border-color: var(--primary);
       background: rgba(37, 99, 235, 0.08);
     }
 
-    .upload-zone input[type="file"] {
-      display: none;
-    }
+    .upload-zone input[type="file"] { display: none; }
 
     .upload-icon {
       width: 44px;
@@ -182,16 +149,8 @@
       justify-content: center;
     }
 
-    .upload-zone .main-text {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .upload-zone .sub-text {
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .upload-zone .main-text { font-size: 13px; font-weight: 600; color: var(--text); }
+    .upload-zone .sub-text { font-size: 11px; color: var(--muted); }
 
     .field-label {
       display: block;
@@ -215,9 +174,7 @@
       outline: none;
     }
 
-    textarea:focus {
-      border-color: var(--primary);
-    }
+    textarea:focus { border-color: var(--primary); }
 
     .btn-primary {
       width: 100%;
@@ -251,13 +208,7 @@
     .status-box.ok { display: block; background: var(--success-soft); border: 1px solid var(--success); }
     .status-box.err { display: block; background: var(--danger-soft); border: 1px solid var(--danger); }
 
-    /* Alur Chips */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
 
     .step-chip {
       background: var(--surface-2);
@@ -270,13 +221,8 @@
       font-weight: 600;
     }
 
-    .step-chip span {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 2px;
-    }
+    .step-chip span { display: block; font-size: 14px; margin-bottom: 2px; }
 
-    /* Tracker List */
     .search-input {
       width: 100%;
       background: var(--surface-2);
@@ -289,9 +235,7 @@
       margin-bottom: 12px;
     }
 
-    .search-input:focus {
-      border-color: var(--primary);
-    }
+    .search-input:focus { border-color: var(--primary); }
 
     .tracker-item {
       background: var(--surface-2);
@@ -309,17 +253,8 @@
       margin-bottom: 4px;
     }
 
-    .tracker-company {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .tracker-role {
-      font-size: 12.5px;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-    }
+    .tracker-company { font-size: 14px; font-weight: 700; color: var(--text); }
+    .tracker-role { font-size: 12.5px; color: #cbd5e1; margin-bottom: 6px; }
 
     .tracker-meta {
       font-size: 11px;
@@ -343,13 +278,7 @@
     .badge.ok { background: var(--success-soft); color: #6ee7b7; }
     .badge.warn { background: var(--warning-soft); color: #fcd34d; }
 
-    /* Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
 
     .stat-card {
       background: var(--surface);
@@ -358,46 +287,17 @@
       padding: 14px;
     }
 
-    .stat-label {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .stat-value {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: var(--text);
-    }
-
+    .stat-label { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+    .stat-value { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; color: var(--text); }
     .stat-value.blue { color: #60a5fa; }
     .stat-value.green { color: #34d399; }
     .stat-value.amber { color: #fbbf24; }
 
-    .bar-row {
-      margin-bottom: 10px;
-    }
-    .bar-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      margin-bottom: 4px;
-    }
-    .bar-track {
-      height: 8px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
+    .bar-row { margin-bottom: 10px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    .bar-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.35s ease; }
 
-    /* Bottom Navigation Bar */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -431,15 +331,8 @@
       transition: color 0.15s, background 0.15s;
     }
 
-    .nav-btn svg {
-      width: 21px;
-      height: 21px;
-    }
-
-    .nav-btn.active {
-      color: #60a5fa;
-      background: rgba(37, 99, 235, 0.14);
-    }
+    .nav-btn svg { width: 21px; height: 21px; }
+    .nav-btn.active { color: #60a5fa; background: rgba(37, 99, 235, 0.14); }
 
     a { color: #60a5fa; text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -448,7 +341,6 @@
 </head>
 <body>
   <div class="app">
-    <!-- HEADER -->
     <header class="app-header">
       <div class="brand">
         <div class="brand-icon">L</div>
@@ -460,10 +352,7 @@
       <button class="header-action" onclick="muatData()">Refresh</button>
     </header>
 
-    <!-- KONTEN UTAMA -->
     <main class="content">
-
-      <!-- TAB 1: UPLOAD -->
       <section id="tab-upload" class="tab-panel active">
         <div class="card">
           <div class="card-title">
@@ -509,7 +398,6 @@
         </div>
       </section>
 
-      <!-- TAB 2: TRACKER -->
       <section id="tab-tracker" class="tab-panel">
         <div class="card" style="padding:12px;">
           <input
@@ -523,7 +411,6 @@
         </div>
       </section>
 
-      <!-- TAB 3: STATS -->
       <section id="tab-stats" class="tab-panel">
         <div class="stats-grid">
           <div class="stat-card">
@@ -549,10 +436,8 @@
           <div id="statusChart" class="muted">Belum ada data.</div>
         </div>
       </section>
-
     </main>
 
-    <!-- BOTTOM NAVIGATION BAR -->
     <nav class="bottom-nav" aria-label="Navigasi utama">
       <button class="nav-btn active" data-tab="upload" onclick="switchTab('upload')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -585,6 +470,7 @@
   </div>
 
   <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzA-onxrXFRnrJBBm-4bywdxj3hDTU5luYzGX2QcyC4NwLFuI_WPgEFAXaT_l8Y3eUBPw/exec';
     let allRows = [];
 
     function switchTab(tabName) {
@@ -634,6 +520,29 @@
       });
     }
 
+    async function callApi(payload) {
+      // Pakai text/plain agar tidak memicu CORS preflight OPTIONS yang ditolak Apps Script
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        redirect: 'follow'
+      });
+
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch (e) {
+        throw new Error('Respons backend bukan JSON valid. Cek akses Web App (Who has access: Anyone).');
+      }
+
+      if (!json.ok) {
+        throw new Error(json.error || 'Terjadi kesalahan pada backend.');
+      }
+      return json.data;
+    }
+
     async function prosesUpload() {
       const input = document.getElementById('fileLoker');
       const profil = document.getElementById('profilKandidat').value.trim();
@@ -650,59 +559,45 @@
 
       try {
         const base64 = await fileToBase64(file);
-        const payload = {
+        const res = await callApi({
+          action: 'prosesLamaran',
           fileName: file.name,
           mimeType: file.type || 'image/jpeg',
           base64: base64,
           profilKandidat: profil
-        };
+        });
 
-        google.script.run
-          .withSuccessHandler((res) => {
-            btn.disabled = false;
-            setStatus(
-              'ok',
-              '<strong>Selesai!</strong> Status: <span class="badge">' + res.status + '</span><br/>' +
-              'Perusahaan: ' + res.perusahaan + '<br/>' +
-              'Posisi: ' + res.posisi + '<br/>' +
-              'Email HRD: ' + res.emailHrd + '<br/>' +
-              '<a href="' + res.linkCV + '" target="_blank">Buka Draf CV</a> · ' +
-              '<a href="' + res.linkTracker + '" target="_blank">Buka Tracker</a><br/>' +
-              '<span class="muted">Draf email tersimpan di Gmail → Drafts.</span>'
-            );
-            input.value = '';
-            onFileSelected(input);
-            muatData();
-          })
-          .withFailureHandler((err) => {
-            btn.disabled = false;
-            setStatus('err', 'Gagal memproses: ' + (err.message || err));
-          })
-          .prosesLamaranDariUpload(payload);
+        btn.disabled = false;
+        setStatus(
+          'ok',
+          '<strong>Selesai!</strong> Status: <span class="badge">' + res.status + '</span><br/>' +
+          'Perusahaan: ' + res.perusahaan + '<br/>' +
+          'Posisi: ' + res.posisi + '<br/>' +
+          'Email HRD: ' + res.emailHrd + '<br/>' +
+          '<a href="' + res.linkCV + '" target="_blank">Buka Draf CV</a> · ' +
+          '<a href="' + res.linkTracker + '" target="_blank">Buka Tracker</a><br/>' +
+          '<span class="muted">Draf email tersimpan di Gmail → Drafts.</span>'
+        );
+        input.value = '';
+        onFileSelected(input);
+        muatData();
       } catch (e) {
         btn.disabled = false;
-        setStatus('err', 'Gagal membaca file: ' + e.message);
+        setStatus('err', 'Gagal memproses: ' + (e.message || e));
       }
     }
 
-    function muatData() {
+    async function muatData() {
       const listEl = document.getElementById('trackerList');
-      if (typeof google === 'undefined' || !google.script) {
-        listEl.innerHTML = 'Mode preview lokal. Deploy sebagai Web App di Apps Script untuk memuat data.';
-        return;
-      }
-
       listEl.innerHTML = 'Memuat...';
-      google.script.run
-        .withSuccessHandler((rows) => {
-          allRows = Array.isArray(rows) ? rows : [];
-          renderTracker();
-          renderStats();
-        })
-        .withFailureHandler(() => {
-          listEl.innerHTML = 'Gagal memuat data tracker.';
-        })
-        .getRiwayatTracker();
+      try {
+        const rows = await callApi({ action: 'getRiwayat' });
+        allRows = Array.isArray(rows) ? rows : [];
+        renderTracker();
+        renderStats();
+      } catch (e) {
+        listEl.innerHTML = 'Gagal memuat data tracker: ' + (e.message || e);
+      }
     }
 
     function badgeClass(status) {
