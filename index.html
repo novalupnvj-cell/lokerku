@@ -432,7 +432,7 @@
           </div>
 
           <label class="upload-zone" id="uploadZone" for="fileLoker">
-            <input id="fileLoker" type="file" accept="image/*,application/pdf" capture="environment" onchange="onFileSelected(this)" />
+            <input id="fileLoker" type="file" accept="image/*,application/pdf" onchange="onFileSelected(this)" />
             <div class="upload-icon">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -509,11 +509,11 @@
             <div class="stat-value blue" id="statTotal">0</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Status Dibuat</div>
+            <div class="stat-label">Masih Draft</div>
             <div class="stat-value amber" id="statDibuat">0</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Terkirim</div>
+            <div class="stat-label">Sudah Dikirim</div>
             <div class="stat-value green" id="statTerkirim">0</div>
           </div>
           <div class="stat-card">
@@ -606,8 +606,19 @@
         zone.classList.add('has-file');
         label.textContent = f.name;
         currentFileMime = f.type || 'image/jpeg';
+        currentFileBase64 = '';
+
+        if (f.size > 12 * 1024 * 1024) {
+          setStatus('err', 'File terlalu besar (maks ~12 MB). Kompres atau screenshot ulang dulu.');
+          zone.classList.remove('has-file');
+          label.textContent = 'Tap untuk pilih Foto / PDF Loker';
+          thumb.style.display = 'none';
+          input.value = '';
+          return;
+        }
 
         const reader = new FileReader();
+        reader.onerror = () => setStatus('err', 'Gagal membaca file. Coba pilih ulang.');
         reader.onload = () => {
           const url = String(reader.result || '');
           if (currentFileMime.startsWith('image/')) {
@@ -627,6 +638,11 @@
               currentFileBase64 = compressed.split(',')[1] || '';
               thumb.src = compressed;
               thumb.style.display = 'block';
+            };
+            img.onerror = () => {
+              currentFileBase64 = '';
+              thumb.style.display = 'none';
+              setStatus('err', 'Format gambar tidak didukung (mis. HEIC). Coba screenshot atau simpan sebagai JPG/PNG.');
             };
             img.src = url;
           } else {
@@ -712,7 +728,7 @@
         document.getElementById('reviewCard').classList.add('show');
         setStatus('ok', 'Bacaan selesai (model: ' + (info.modelUsed || 'auto') + '). Cek/edit lalu klik tombol hijau.');
       } catch (e) {
-        setStatus('err', 'Gagal memproses: ' + (e.message || e));
+        setStatus('err', 'Gagal memproses: ' + escapeHtml(e.message || e));
       } finally {
         btn.disabled = false;
       }
@@ -750,14 +766,15 @@
 
         setStatus(
           'ok',
-          '<strong>Draft Siap!</strong> Baris #' + (hasil.row || '-') + ' · Status: <span class="badge">' + (hasil.status || 'Draft Dibuat') + '</span><br/>' +
-          (hasil.linkCV ? '<a href="' + hasil.linkCV + '" target="_blank">Buka CV di Drive</a><br/>' : '') +
+          '<strong>Draft Siap!</strong> Baris #' + (hasil.row || '-') + ' · Status: <span class="badge">' + escapeHtml(hasil.status || 'Draft Dibuat') + '</span><br/>' +
+          (hasil.linkCV ? '<a href="' + escapeHtml(hasil.linkCV) + '" target="_blank" rel="noopener">Buka CV di Drive</a><br/>' : '') +
+          (hasil.emailKosong ? '<span class="muted">Email HRD kosong: penerima draft diisi emailmu sendiri, ganti penerimanya di Gmail → Drafts.</span><br/>' : '') +
           '<span class="muted">Email tersimpan di Gmail → Drafts (tidak auto-kirim).</span>'
         );
 
         await muatData();
       } catch (e) {
-        setStatus('err', 'Gagal membuat draft: ' + (e.message || e));
+        setStatus('err', 'Gagal membuat draft: ' + escapeHtml(e.message || e));
       } finally {
         btn.disabled = false;
       }
@@ -765,16 +782,16 @@
 
     async function muatData() {
       const listEl = document.getElementById('trackerList');
-      listEl.innerHTML = 'Memuat...';
+      if (!allRows.length) listEl.innerHTML = 'Memuat...';
       try {
         const res = await fetch(APPS_SCRIPT_URL + '?action=list', { redirect: 'follow' });
-        const json = await res.json();
+        const json = JSON.parse(await res.text());
         if (!json.ok) throw new Error(json.error || 'Gagal memuat tracker.');
         allRows = Array.isArray(json.rows) ? json.rows : [];
         renderTracker();
         renderStats();
       } catch (e) {
-        listEl.innerHTML = 'Gagal memuat data tracker: ' + (e.message || e);
+        listEl.innerHTML = 'Gagal memuat data tracker: ' + escapeHtml(e.message || e);
       }
     }
 
@@ -825,7 +842,7 @@
               <span>${escapeHtml(r.lokasi || '-')}</span>
               <span>•</span>
               <span>${escapeHtml(r.tanggalLamar || r.tanggal || '-')}</span>
-              ${r.linkCV ? '<span>•</span><a href="' + escapeHtml(r.linkCV) + '" target="_blank">Link CV</a>' : ''}
+              ${r.linkCV ? '<span>•</span><a href="' + escapeHtml(r.linkCV) + '" target="_blank" rel="noopener">Link CV</a>' : ''}
             </div>
             ${r.row ? `<select class="status-select" onchange="updateStatusRow(${Number(r.row)}, this.value)">${opts}</select>` : ''}
           </div>
@@ -838,14 +855,15 @@
         await postCodeGs({ action: 'updateStatus', row, status });
         await muatData();
       } catch (e) {
-        setStatus('err', 'Gagal update status: ' + (e.message || e));
-        switchTab('upload');
+        alert('Gagal update status: ' + (e.message || e));
+        await muatData();
       }
     }
 
     function renderStats() {
       const total = allRows.length;
-      const nowYm = new Date().toISOString().slice(0, 7);
+      const d0 = new Date();
+      const nowYm = d0.getFullYear() + '-' + String(d0.getMonth() + 1).padStart(2, '0');
 
       let dibuat = 0;
       let terkirim = 0;
@@ -857,8 +875,8 @@
         statusMap[st] = (statusMap[st] || 0) + 1;
 
         const low = st.toLowerCase();
-        if (low.includes('draft') || low === 'dibuat') dibuat++;
-        if (low.includes('kirim') || low.includes('balas') || low.includes('interview') || low.includes('offering') || low.includes('terima')) terkirim++;
+        if (low.includes('draft')) dibuat++;
+        else terkirim++;
 
         const tgl = String(r.tanggalLamar || r.tanggal || '');
         if (tgl.startsWith(nowYm)) bulanIni++;
